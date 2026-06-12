@@ -1,0 +1,53 @@
+@Unit_Conversion_Api_HostAddress = http://localhost:5226
+
+### List supported units
+GET {{Unit_Conversion_Api_HostAddress}}/api/units
+Accept: application/json
+
+###
+
+### Convert length (GET)
+GET {{Unit_Conversion_Api_HostAddress}}/api/conversion?value=1&fromUnit=meter&toUnit=foot
+Accept: application/json
+
+###
+
+### Convert temperature (POST)
+POST {{Unit_Conversion_Api_HostAddress}}/api/conversion
+Content-Type: application/json
+
+{
+  "value": 100,
+  "fromUnit": "celsius",
+  "toUnit": "fahrenheit"
+}
+
+###
+
+### Convert weight (POST)
+POST {{Unit_Conversion_Api_HostAddress}}/api/conversion
+Content-Type: application/json
+
+{
+  "value": 10,
+  "fromUnit": "kilogram",
+  "toUnit": "pound"
+}
+
+###
+
+### Convert dollar to rupee (POST)
+POST {{Unit_Conversion_Api_HostAddress}}/api/conversion
+Content-Type: application/json
+
+{
+  "value": 100,
+  "fromUnit": "dollar",
+  "toUnit": "rupee"
+}
+
+###
+
+### Convert pound-sterling to dollar (GET)
+GET {{Unit_Conversion_Api_HostAddress}}/api/conversion?value=50&fromUnit=gbp&toUnit=usd
+Accept: application/json
